@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plot Bazaar - भारत का प्रॉपर्टी मार्केट</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f6f9;color:#222}
+header{background:#123c35;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:30px}
+nav{background:#fff;padding:14px;text-align:center}
+nav a{margin:8px;color:#123c35;text-decoration:none;font-weight:bold}
+.hero{padding:35px 15px;text-align:center;background:#dceee8}
+.hero h2{color:#123c35}
+input,select,textarea,button{padding:12px;margin:7px;border:1px solid #ccc;border-radius:7px;max-width:100%}
+button{background:#147653;color:white;border:0;font-weight:bold}
+.container{max-width:850px;margin:20px auto;padding:15px}
+.card{background:white;padding:18px;margin:15px 0;border-radius:12px;box-shadow:0 2px 9px #ddd}
+footer{text-align:center;background:#123c35;color:white;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🏡 PLOT BAZAAR</h1>
+<p>भारत में प्रॉपर्टी खरीदें और बेचें</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#sell">Sell Property</a>
+<a href="#search">Search</a>
+</nav>
+<section class="hero" id="home">
+<h2>अपना सपना, अपना प्लॉट</h2>
+<p>पूरे भारत में प्लॉट और प्रॉपर्टी खोजें</p>
+<a href="#search"><button>Property देखें</button></a>
+</section>
+<div class="container">
+<div class="card" id="search">
+<h2>🔎 प्रॉपर्टी खोजें</h2>
+<input id="city" placeholder="शहर या जिला">
+<button onclick="searchProperty()">Search</button>
+<div id="results"></div>
+</div>
+<div class="card" id="sell">
+<h2>🏠 अपनी प्रॉपर्टी बेचें</h2>
+<input id="title" placeholder="प्रॉपर्टी का नाम">
+<input id="price" type="number" placeholder="कीमत ₹">
+<input id="location" placeholder="राज्य और जिला">
+<textarea id="desc" placeholder="प्रॉपर्टी की जानकारी"></textarea>
+<button onclick="addProperty()">लिस्टिंग जोड़ें</button>
+<p id="message"></p>
+</div>
+</div>
+<footer>© 2026 Plot Bazaar</footer>
+<script>
+let properties=[];
+function addProperty(){
+let title=document.getElementById('title').value;
+let price=document.getElementById('price').value;
+let location=document.getElementById('location').value;
+let desc=document.getElementById('desc').value;
+if(!title||!price||!location){alert('सभी जरूरी जानकारी भरें');return}
+properties.push({title,price,location,desc});
+document.getElementById('message').innerText='लिस्टिंग इस डेमो में जोड़ दी गई है।';
+showProperties(properties);
+}
+function showProperties(items){
+document.getElementById('results').innerHTML=items.map(p=>`<div class="card"><h3>${p.title}</h3><b>₹${p.price}</b><p>${p.location}</p><p>${p.desc}</p></div>`).join('');
+}
+function searchProperty(){
+let city=document.getElementById('city').value.toLowerCase();
+showProperties(properties.filter(p=>p.location.toLowerCase().includes(city)));
+}
+</script>
+</body>
+</html>
